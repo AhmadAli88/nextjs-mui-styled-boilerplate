@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "npm run clean && next build",
-    "start": "next start",
+    "dev": "node init && next dev",
+    "build": "node init && npm run clean && next build",
+    "start": "node init && next start",
     "lint": "next lint",
     "clean": "npx rimraf .next"
   },

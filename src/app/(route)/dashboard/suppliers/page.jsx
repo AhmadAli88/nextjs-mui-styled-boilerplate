@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useMemo } from 'react';
-import { MaterialReactTable } from 'material-react-table';
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, IconButton } from '@mui/material';
+import { Edit as EditIcon, Delete as DeleteIcon, Visibility as ViewIcon } from '@mui/icons-material';
+import Table from '@/components/core/Table';
 
 const SupplierDashboard = () => {
   // Define table columns
@@ -69,8 +70,70 @@ const SupplierDashboard = () => {
         status: 'Pending',
         totalBookings: 18,
       },
+      {
+        id: 4,
+        companyName: 'Fast Delivery Co',
+        email: 'fast@example.com',
+        phone: '+5566778899',
+        status: 'Active',
+        totalBookings: 67,
+      },
+      {
+        id: 5,
+        companyName: 'Elite Transport',
+        email: 'elite@example.com',
+        phone: '+9988776655',
+        status: 'Inactive',
+        totalBookings: 12,
+      },
     ],
     []
+  );
+
+  // Handle row actions
+  const handleView = (row) => {
+    console.log('View:', row.original);
+    // Add your view logic here
+  };
+
+  const handleEdit = (row) => {
+    console.log('Edit:', row.original);
+    // Add your edit logic here
+  };
+
+  const handleDelete = (row) => {
+    console.log('Delete:', row.original);
+    // Add your delete logic here
+  };
+
+  // Render row actions
+  const renderRowActions = ({ row }) => (
+    <Box sx={{ display: 'flex', gap: 1 }}>
+      <IconButton
+        size="small"
+        onClick={() => handleView(row)}
+        title="View"
+        sx={{ color: '#1976d2' }}
+      >
+        <ViewIcon fontSize="small" />
+      </IconButton>
+      <IconButton
+        size="small"
+        onClick={() => handleEdit(row)}
+        title="Edit"
+        sx={{ color: '#ed6c02' }}
+      >
+        <EditIcon fontSize="small" />
+      </IconButton>
+      <IconButton
+        size="small"
+        onClick={() => handleDelete(row)}
+        title="Delete"
+        sx={{ color: '#d32f2f' }}
+      >
+        <DeleteIcon fontSize="small" />
+      </IconButton>
+    </Box>
   );
 
   return (
@@ -80,33 +143,17 @@ const SupplierDashboard = () => {
       </Typography>
 
       <Box sx={{ marginTop: 3 }}>
-        <MaterialReactTable
+        <Table
           columns={columns}
           data={data}
-          enableColumnResizing
-          enableColumnOrdering
-          enablePagination
-          enableSorting
-          enableFiltering
-          enableRowSelection
-          enableGlobalFilter
-          initialState={{
-            pagination: { pageSize: 10, pageIndex: 0 },
-            density: 'comfortable',
-          }}
-          muiTablePaperProps={{
-            elevation: 2,
-            sx: {
-              borderRadius: '8px',
-            },
-          }}
-          muiTableHeadCellProps={{
-            sx: {
-              fontWeight: 'bold',
-              fontSize: '14px',
-              backgroundColor: '#f5f5f5',
-            },
-          }}
+          enableTopToolbar={true}
+          enableColumnFilters={true}
+          enableColumnActions={true}
+          enableRowSelection={true}
+          enableRowActions={true}
+          renderRowActions={renderRowActions}
+          positionActionsColumn="last"
+          enablePagination={false}
         />
       </Box>
     </Box>

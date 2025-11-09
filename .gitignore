@@ -27,9 +27,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 # Local env files
-.env
 .env*.local
-.env.local
 .env.development.local
 .env.test.local
 .env.production.local
@@ -42,7 +40,6 @@ lerna-debug.log*
 next-env.d.ts
 
 # Editor directories and files
-.vscode/*
 !.vscode/extensions.json
 .idea
 *.suo
@@ -57,3 +54,4 @@ Thumbs.db
 # Logs
 logs
 *.log
+config.bat

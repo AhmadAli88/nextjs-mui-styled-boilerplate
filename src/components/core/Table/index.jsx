@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import MaterialReactTable from "material-react-table";
+import { MaterialReactTable } from "material-react-table";
 import { useRef, useState } from "react";
 
 const StyledMaterialReactTable = styled(MaterialReactTable)`
